@@ -3,43 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'PantauSarpras — Sistem Pengaduan Fasilitas Kampus')</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>@yield('title', 'PantauSarpras - Sistem Pelaporan Sarana & Prasarana')</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
+        :root {
+            --sarpras-primary: #1b4d3e;
+            --sarpras-primary-dark: #143b2f;
+            --sarpras-bg: #f4f6f8;
+            --sarpras-border: #d8dee4;
+        }
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #f1f5f9;
-            color: #0f172a;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--sarpras-bg);
+            color: #212529;
+            font-size: 0.94rem;
         }
-        .brand-gradient {
-            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%);
+        .navbar-sarpras {
+            background-color: var(--sarpras-primary);
+            border-bottom: 2px solid var(--sarpras-primary-dark);
         }
-        .glass-card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 16px;
+        .btn-sarpras {
+            background-color: var(--sarpras-primary);
+            border-color: var(--sarpras-primary);
+            color: #fff;
         }
-        .modern-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 18px;
-            box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.06);
+        .btn-sarpras:hover, .btn-sarpras:focus {
+            background-color: var(--sarpras-primary-dark);
+            border-color: var(--sarpras-primary-dark);
+            color: #fff;
         }
-        .status-badge {
+        .btn-outline-sarpras {
+            color: var(--sarpras-primary);
+            border-color: var(--sarpras-primary);
+        }
+        .btn-outline-sarpras:hover {
+            background-color: var(--sarpras-primary);
+            color: #fff;
+        }
+        .card-box {
+            background: #fff;
+            border: 1px solid var(--sarpras-border);
+            border-radius: 6px;
+        }
+        .card-box .card-header {
+            background-color: #f8f9fa;
+            border-bottom: 1px solid var(--sarpras-border);
             font-weight: 600;
-            font-size: 0.75rem;
-            padding: 0.4em 0.85em;
-            border-radius: 50rem;
-            letter-spacing: 0.3px;
+            padding: 0.75rem 1rem;
         }
-        .status-pending { background-color: #fef3c7; color: #b45309; }
-        .status-on_progress { background-color: #dbeafe; color: #1d4ed8; }
-        .status-delayed { background-color: #ffedd5; color: #c2410c; }
-        .status-done { background-color: #dcfce7; color: #15803d; }
+        .status-tag {
+            display: inline-block;
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 0.25rem 0.55rem;
+            border-radius: 4px;
+            border: 1px solid transparent;
+        }
+        .status-pending { background-color: #fff8e1; color: #8a5a00; border-color: #f5d78e; }
+        .status-on_progress { background-color: #e8f1fb; color: #164e8c; border-color: #b8d4f2; }
+        .status-delayed { background-color: #fdeee8; color: #9a3412; border-color: #f3c1ae; }
+        .status-done { background-color: #e8f5ee; color: #14532d; border-color: #b5dfc7; }
     </style>
 </head>
 <body>

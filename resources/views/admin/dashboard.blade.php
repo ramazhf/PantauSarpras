@@ -1,99 +1,87 @@
 @extends('layouts.admin')
-@section('title', 'Dashboard Admin — PantauSarpras')
+@section('title', 'Dashboard - PantauSarpras')
 
 @section('content')
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <div>
-        <h3 class="fw-bold mb-0">Ringkasan Operasional Sarpras</h3>
-        <p class="text-muted small mb-0">Pantau status laporan kerusakan fasilitas kampus secara menyeluruh.</p>
+        <h5 class="fw-bold mb-0">Dashboard</h5>
+        <div class="text-muted small">Ringkasan laporan kerusakan fasilitas kampus</div>
     </div>
-    <a href="{{ route('admin.reports.index') }}" class="btn btn-primary rounded-3 fw-semibold">
-        <i class="bi bi-list-check me-1"></i> Kelola Semua Laporan
+    <a href="{{ route('admin.reports.index') }}" class="btn btn-sarpras btn-sm">
+        Lihat Semua Laporan
     </a>
 </div>
 
-<!-- Kartu KPI -->
 <div class="row g-3 mb-4">
-    <div class="col-md-3">
-        <div class="card-panel p-3">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="text-muted small fw-semibold">Total Laporan</div>
-                    <div class="fs-2 fw-bold">{{ $stats['total'] }}</div>
-                </div>
-                <div class="bg-primary bg-opacity-10 text-primary rounded-3 p-3"><i class="bi bi-folder2-open fs-4"></i></div>
-            </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card-box p-3 border-start border-4 border-dark">
+            <div class="text-muted small">Total Laporan</div>
+            <div class="fs-3 fw-bold mt-1">{{ $stats['total'] }}</div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="card-panel p-3">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="text-muted small fw-semibold">Pending</div>
-                    <div class="fs-2 fw-bold text-warning">{{ $stats['pending'] }}</div>
-                </div>
-                <div class="bg-warning bg-opacity-10 text-warning rounded-3 p-3"><i class="bi bi-hourglass-split fs-4"></i></div>
-            </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card-box p-3 border-start border-4 border-warning">
+            <div class="text-muted small">Pending</div>
+            <div class="fs-3 fw-bold mt-1">{{ $stats['pending'] }}</div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="card-panel p-3">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="text-muted small fw-semibold">On Progress / Delayed</div>
-                    <div class="fs-2 fw-bold text-info">{{ $stats['on_progress'] + $stats['delayed'] }}</div>
-                </div>
-                <div class="bg-info bg-opacity-10 text-info rounded-3 p-3"><i class="bi bi-wrench-adjustable-circle fs-4"></i></div>
-            </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card-box p-3 border-start border-4 border-primary">
+            <div class="text-muted small">On Progress / Delayed</div>
+            <div class="fs-3 fw-bold mt-1">{{ $stats['on_progress'] + $stats['delayed'] }}</div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="card-panel p-3">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="text-muted small fw-semibold">Selesai (Done)</div>
-                    <div class="fs-2 fw-bold text-success">{{ $stats['done'] }}</div>
-                </div>
-                <div class="bg-success bg-opacity-10 text-success rounded-3 p-3"><i class="bi bi-check2-circle fs-4"></i></div>
-            </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card-box p-3 border-start border-4 border-success">
+            <div class="text-muted small">Selesai</div>
+            <div class="fs-3 fw-bold mt-1">{{ $stats['done'] }}</div>
         </div>
     </div>
 </div>
 
-<!-- Tabel Laporan Terbaru -->
-<div class="card-panel p-4">
-    <h5 class="fw-bold mb-3">Laporan Kerusakan Terbaru</h5>
+<div class="card-box">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Laporan Terbaru</span>
+        <span class="small text-muted fw-normal">Master: {{ $stats['facilities'] }} kategori &middot; {{ $stats['locations'] }} lokasi</span>
+    </div>
     <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
-            <thead class="table-light small">
+        <table class="table table-hover align-middle mb-0 small">
+            <thead class="table-light">
                 <tr>
                     <th>Kode</th>
                     <th>Judul Laporan</th>
-                    <th>Kategori & Lokasi</th>
+                    <th>Kategori &amp; Lokasi</th>
                     <th>Pelapor</th>
                     <th>Status</th>
                     <th class="text-end">Aksi</th>
                 </tr>
             </thead>
-            <tbody class="small">
+            <tbody>
                 @php $labels = ['pending' => 'Pending', 'on_progress' => 'On Progress', 'delayed' => 'Delayed', 'done' => 'Done']; @endphp
-                @foreach ($recentReports as $report)
+                @forelse ($recentReports as $report)
                     <tr>
-                        <td class="fw-bold">{{ $report->kode_laporan }}</td>
+                        <td class="fw-semibold text-nowrap">{{ $report->kode_laporan }}</td>
                         <td>{{ $report->judul_laporan }}</td>
                         <td>
-                            <span class="badge bg-light text-dark border">{{ $report->facility->nama_kategori }}</span><br>
-                            <span class="text-muted">{{ $report->location->nama_gedung }} - {{ $report->location->ruangan }}</span>
+                            <div class="fw-semibold">{{ $report->facility->nama_kategori }}</div>
+                            <div class="text-muted">{{ $report->location->nama_gedung }} - {{ $report->location->ruangan }}</div>
                         </td>
-                        <td>{{ $report->nama_pelapor }}<br><span class="text-muted">{{ $report->identitas_pelapor }}</span></td>
-                        <td><span class="status-badge status-{{ $report->status }}">{{ $labels[$report->status] }}</span></td>
+                        <td>
+                            <div>{{ $report->nama_pelapor }}</div>
+                            <div class="text-muted">{{ $report->identitas_pelapor }}</div>
+                        </td>
+                        <td><span class="status-tag status-{{ $report->status }}">{{ $labels[$report->status] }}</span></td>
                         <td class="text-end">
-                            <a href="{{ route('admin.reports.show', $report) }}" class="btn btn-sm btn-primary rounded-3">
-                                Tindak Lanjut <i class="bi bi-arrow-right"></i>
+                            <a href="{{ route('admin.reports.show', $report) }}" class="btn btn-sm btn-outline-secondary">
+                                Detail
                             </a>
                         </td>
                     </tr>
-                @endforeach
+                @empty
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">Belum ada laporan masuk.</td>
+                    </tr>
+                @endforelse
             </tbody>
         </table>
     </div>
